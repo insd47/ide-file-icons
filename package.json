@@ -1,0 +1,21 @@
+{
+  "name": "ide-file-icons-workspace",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.7.0",
+  "scripts": {
+    "clean": "pnpm -r clean",
+    "build": "pnpm -r build",
+    "build:data": "pnpm --filter @insd47/ide-file-icons build:data",
+    "check": "pnpm -r check",
+    "test": "pnpm -r test",
+    "prepack": "pnpm build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@vercel/ncc": "^0.38.3",
+    "prettier": "^3.8.4",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.4"
+  }
+}
