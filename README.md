@@ -3,7 +3,7 @@
 Resolve filenames to JetBrains icon source paths.
 
 ```ts
-import {getFileIconPath} from '@insd47/ide-file-icons';
+import { getFileIconPath } from '@insd47/ide-file-icons';
 
 const path = getFileIconPath('archive.zip');
 const src = `https://intellij-icons.jetbrains.design/icons/${path}.svg`;

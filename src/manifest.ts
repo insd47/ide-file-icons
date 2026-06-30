@@ -1,6 +1,4 @@
-const text = 'AllIcons/expui/fileTypes/text';
-
-export const fallback = text;
+export const fallback = 'AllIcons/expui/fileTypes/text';
 
 export const names: Record<string, string> = {
   '.dockerignore': 'DockerIcons/icons/dockerFile',
