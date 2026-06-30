@@ -1,59 +1,57 @@
 # @insd47/ide-file-icons
 
-Resolve filenames to [IntelliJ Platform Icons](https://intellij-icons.jetbrains.design) source paths.
-No SVGs, no React components, no bundler-specific asset imports, and zero runtime dependencies — just
-a filename in, a path out.
+Resolve filenames to [IntelliJ Platform Icons](https://intellij-icons.jetbrains.design) SVG paths.
+
+This package does not include SVG files, React components, bundler asset imports, or runtime
+dependencies. It only returns path strings that can be used with the JetBrains icon CDN or with a
+local mirror that follows the same directory structure.
+
+## Usage
 
 ```ts
-import {getFileIconPath} from '@insd47/ide-file-icons';
+import { resolveFileIcon } from '@insd47/ide-file-icons';
 
-const path = getFileIconPath('archive.zip');
-// => 'AllIcons/expui/fileTypes/archive'
-```
+const path = resolveFileIcon('archive.zip');
+// => 'AllIcons/expui/fileTypes/archive.svg'
 
-This package does not include SVG files. It only maps a filename to a source path, which you combine
-with a JetBrains icon URL or a local mirror that follows the same path structure.
-
-## Building icon URLs
-
-Append the path to the JetBrains icon host:
-
-```ts
-import {getThemedFileIconPath} from '@insd47/ide-file-icons';
-
-const path = getThemedFileIconPath('index.ts', true);
 const src = `https://intellij-icons.jetbrains.design/icons/${path}`;
 ```
 
-Or serve the icons from your own app by mirroring the same path structure under your public assets:
+Use the second argument to request a dark icon.
 
 ```ts
-const path = getFileIconPath('index.ts');
-const src = `/icons/${path}.svg`;
+const path = resolveFileIcon('index.ts', 'dark');
+// => 'JavaScriptCoreIcons/icons/expui/fileTypes/typeScript_dark.svg'
 ```
 
-Some JetBrains icons do not provide a separate dark variant. `getThemedFileIconPath(filename, true)`
-falls back to the light SVG filename for those paths.
+Some JetBrains icons do not provide a separate dark variant. In those cases, `resolveFileIcon`
+returns the light `.svg` path even when `theme` is `"dark"`.
 
-## API
+```ts
+resolveFileIcon('Dockerfile', "dark");
+// => 'ToolboxPlatformFileTypeImagesAssetsIcons/file-types/docker.svg'
+```
 
-### `getFileIconPath(filename: string): string`
+For a fully local app, mirror the same path structure under your public assets:
 
-Returns the icon source path for `filename`. Resolution runs in this order:
+```ts
+const src = `/icons/${resolveFileIcon('index.ts', "dark")}`;
+```
 
-1. **Exact filename match** — e.g. `Dockerfile`, `package.json`, `.gitignore` (case-insensitive).
-2. **Extension match** — the longest matching extension wins, so `index.test.ts` is tried as
-   `test.ts` before `ts`.
-3. **Fallback** — a generic text-file icon path when nothing matches.
+## Resolution
 
-Any leading directory is ignored, so both `index.ts` and `src/index.ts` resolve the same way.
+`resolveFileIcon(filename: string, dark?: boolean): string`
 
-### `getThemedFileIconPath(filename: string, dark?: boolean): string`
+Resolution runs in this order:
 
-Returns the same source path with a `.svg` or `_dark.svg` filename suffix. When the selected icon has
-no dark variant, the helper returns the light `.svg` filename even if `dark` is `true`.
+1. Exact filename match, e.g. `Dockerfile`, `.gitignore`, `cargo.toml`.
+2. Longest extension match, so `component.test.tsx` is checked as `test.tsx` before `tsx`.
+3. Fallback to a generic text-file icon.
+
+Leading directories are ignored, so `index.ts`, `src/index.ts`, and `/workspace/src/index.ts`
+resolve the same way.
 
 ## License
 
-MIT. See [LICENSE](./LICENSE) and the [Third Party Notices](./THIRD_PARTY_NOTICES.md) for
-attribution and usage notes on the JetBrains icons.
+MIT. See [LICENSE](./LICENSE) and [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) for attribution
+and usage notes on the JetBrains icons.
