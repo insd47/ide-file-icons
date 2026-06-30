@@ -1,4 +1,4 @@
-import { extensions, fallback, names } from './manifest.js';
+import { extensions, fallback, names, lightners } from './manifest.js';
 
 export function getFileIconPath(filename: string): string {
   const trimmed = filename.trim();
@@ -17,4 +17,16 @@ export function getFileIconPath(filename: string): string {
   }
 
   return fallback;
+}
+
+export function getThemedFileIconPath(filename: string, dark: boolean = false) {
+  let path = getFileIconPath(filename);
+
+  if (!dark || lightners.includes(path)) {
+    path = `${path}.svg`;
+  } else {
+    path = `${path}_dark.svg`;
+  }
+
+  return path;
 }

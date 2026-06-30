@@ -19,9 +19,10 @@ with a JetBrains icon URL or a local mirror that follows the same path structure
 Append the path to the JetBrains icon host:
 
 ```ts
-const path = getFileIconPath('index.ts');
-const light = `https://intellij-icons.jetbrains.design/icons/${path}.svg`;
-const dark = `https://intellij-icons.jetbrains.design/icons/${path}_dark.svg`;
+import {getThemedFileIconPath} from '@insd47/ide-file-icons';
+
+const path = getThemedFileIconPath('index.ts', true);
+const src = `https://intellij-icons.jetbrains.design/icons/${path}`;
 ```
 
 Or serve the icons from your own app by mirroring the same path structure under your public assets:
@@ -31,8 +32,8 @@ const path = getFileIconPath('index.ts');
 const src = `/icons/${path}.svg`;
 ```
 
-Some JetBrains icons do not provide a separate dark variant. If you construct dark URLs with the
-`_dark` suffix, keep a light URL fallback in the consuming app.
+Some JetBrains icons do not provide a separate dark variant. `getThemedFileIconPath(filename, true)`
+falls back to the light SVG filename for those paths.
 
 ## API
 
@@ -46,6 +47,11 @@ Returns the icon source path for `filename`. Resolution runs in this order:
 3. **Fallback** — a generic text-file icon path when nothing matches.
 
 Any leading directory is ignored, so both `index.ts` and `src/index.ts` resolve the same way.
+
+### `getThemedFileIconPath(filename: string, dark?: boolean): string`
+
+Returns the same source path with a `.svg` or `_dark.svg` filename suffix. When the selected icon has
+no dark variant, the helper returns the light `.svg` filename even if `dark` is `true`.
 
 ## License
 

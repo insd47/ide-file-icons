@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getFileIconPath } from '../src/index.js';
+import { getFileIconPath, getThemedFileIconPath } from '../src/index.js';
 
 describe('getFileIconPath', () => {
   it('resolves by extension', () => {
@@ -16,7 +16,9 @@ describe('getFileIconPath', () => {
   });
 
   it('resolves by file name before extension', () => {
-    expect(getFileIconPath('Dockerfile')).toBe('DockerIcons/icons/dockerFile');
+    expect(getFileIconPath('Dockerfile')).toBe(
+      'ToolboxPlatformFileTypeImagesAssetsIcons/file-types/docker',
+    );
     expect(getFileIconPath('package.json')).toBe(
       'JavaScriptLanguageIcons/icons/expui/fileTypes/npm',
     );
@@ -27,5 +29,17 @@ describe('getFileIconPath', () => {
       'JavaScriptCoreIcons/icons/expui/fileTypes/typeScript',
     );
     expect(getFileIconPath('whatever.unknownext')).toBe('AllIcons/expui/fileTypes/text');
+  });
+
+  it('returns themed paths with light-only fallbacks', () => {
+    expect(getThemedFileIconPath('index.ts', true)).toBe(
+      'JavaScriptCoreIcons/icons/expui/fileTypes/typeScript_dark.svg',
+    );
+    expect(getThemedFileIconPath('Dockerfile', true)).toBe(
+      'ToolboxPlatformFileTypeImagesAssetsIcons/file-types/docker.svg',
+    );
+    expect(getThemedFileIconPath('.gitignore', true)).toBe(
+      'AllIcons/expui/fileTypes/ignored_dark.svg',
+    );
   });
 });
