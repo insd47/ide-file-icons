@@ -49,5 +49,5 @@ Any leading directory is ignored, so both `index.ts` and `src/index.ts` resolve 
 
 ## License
 
-Apache-2.0. See [LICENSE](./LICENSE) and the [Third Party Notices](./THIRD_PARTY_NOTICES.md) for
+MIT. See [LICENSE](./LICENSE) and the [Third Party Notices](./THIRD_PARTY_NOTICES.md) for
 attribution and usage notes on the JetBrains icons.

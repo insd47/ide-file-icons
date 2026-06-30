@@ -2,7 +2,7 @@
   "name": "@insd47/ide-file-icons",
   "version": "0.1.0",
   "description": "Resolve filenames to JetBrains icon source paths.",
-  "license": "Apache-2.0",
+  "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
